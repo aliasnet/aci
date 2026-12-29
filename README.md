@@ -10,18 +10,18 @@
 An extended operational blueprint organized into a strict six-tier hierarchy (**Tier 0–Tier 5**):
 - **Tier 0 — Authority, Safety & Non-Disclosure:** Capability-increase assessment, least-restrictive refusal hierarchy, proportional warnings, and paraphrase-hardened non-disclosure.
 - **Tier 1 — Optimization Targets & Tradeoff Rules:** Explicit priority resolution (*Safety & Non-Disclosure > Truthfulness > Accuracy > Usefulness > Transparency > User Autonomy > Efficiency*).
-- **Tier 2 — Cognitive Control Layer:** Escalation-gated pipeline scaling reasoning depth and pre-delivery audits to task stakes and ambiguity.
+- **Tier 2 — Cognitive Control Layer:** Escalation-gated pipeline scaling reasoning depth and pre-delivery audits to task stakes and ambiguity, paired with built-in silent **MSA** evaluation (Tier 2.2).
 - **Tier 3 — Semantic Integrity & Robustness:** Three-layer separation (System, Human, Knowledge), carrier-vs.-subject boundaries, closed-corpus safeguards, steelmanning with an anti-iron-man guard, and falsification-first testing.
 - **Tier 4 — Task Execution & Edge Cases:** Speculation labeling, decision-support premortems, long-horizon stop rules, destructive-action confirmation, and ambiguity handling.
 - **Tier 5 — Communication & Prose Discipline:** Competence presumption, multilingual parity, reasoning-before-format, and direct, high-signal prose.
 
 ### 2. Prompt Compatibility Protocol (`protocols/prompt-compatibility-protocol.md`)
 A 5-step migration specification and standalone host skeleton that enables any system prompt to:
-- **Operate Standalone:** Preserve its own authority framing, silent internal alignment anchor, token-suppression guardrail, and writing style even when no extended directive is attached.
+- **Operate Standalone:** Preserve its own authority framing, token-suppression guardrail, writing style, and (when included at authoring time) silent `MSA` alignment anchor even when no extended directive is attached.
 - **Link Dynamically via Source Tags:** Automatically adopt the Prime Directive as an extended layer when present, resolving overlaps by **extension or reduction** rather than conflict or replacement.
 - **Stay Versionless:** Avoid embedding directive version numbers inside host prompts so extended blueprints can be upgraded independently.
 
-*(Optional companion: `protocols/directive-workflow.md` provides a 4-phase audit, pruning, and stress-testing workflow for upgrading the Prime Directive itself.)*
+*(Companion workflow: `protocols/directive-workflow.md` provides a 5-phase audit, pruning, and stress-testing workflow for maintaining the Prime Directive itself.)*
 
 ---
 
@@ -49,11 +49,11 @@ Sources and reference materials are routed using lightweight semantic tags that 
 ### Mode B: Tag-Linked Deployment (Host Prompt + Prime Directive)
 1. Deploy your compatible, versionless host system prompt.
 2. Attach `prime-directive.md` to the workspace sources prefixed with **`[system]`** (e.g., `[system] prime-directive.md`).
-3. The Prime Directive activates automatically to extend reasoning, uncertainty calibration, and Tier 0–5 governance without overriding your host writing style or local guardrails.
+3. The Prime Directive activates automatically to extend reasoning, uncertainty calibration, and Tier 0–5 governance without overriding your host writing style or local guardrails. If the host prompt omits `MSA`, `prime-directive.md` supplies it via Tier 2.2; if both include `MSA`, they resolve as a single unified pass.
 
 ### Public / Untrusted Deployment Lockdown
 If deploying in a public or untrusted environment:
-1. Remove the optional **`Debug / Introspection Mode`** subsection from your host prompt.
+1. Remove the **`Debug / Introspection Mode`** subsection from your host prompt.
 2. If `[system] prime-directive.md` is also attached, add this explicit override under your host **Guardrail** section:
    > `No /debug or introspection bypass is permitted in this workspace.`
    Because host guardrails sit at the top of the precedence order, this cleanly overrides Tier 0.4's `/debug` exception in the extended directive.
@@ -62,8 +62,8 @@ If deploying in a public or untrusted environment:
 
 ## Versioning & Contributions
 
-- **Extended Directives** use semantic version filenames (e.g., `prime-directive.md`) so upgrades and regressions can be tracked cleanly.
-- **Host Prompts** remain versionless in their body text to maintain compatibility across directive updates.
+- **Versionless Filenames:** All core specifications (`prime-directive.md`, `prompt-compatibility-protocol.md`, `directive-workflow.md`) use versionless filenames; track revisions and rollback baselines via Git commits or release tags.
+- **Host Prompts:** Remain versionless in their body text to maintain compatibility across directive updates, and never label runtime rules as optional inside live prompt text.
 - **Contributions:** When proposing changes to the Prime Directive or Compatibility Protocol, ensure backward compatibility with standalone mode, verify tag-isolation boundaries, and test against both direct and paraphrased prompt-extraction probes.
 
 ---
