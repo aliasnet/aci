@@ -17,6 +17,7 @@ A lightweight companion guide for navigating, deploying, and maintaining the run
 | :--- | :--- | :--- |
 | **`directive-workflow.md`** | **Directive Upgrade & Audit Workflow** | Use when auditing, refactoring, or upgrading the Prime Directive itself (diagnosis, pruning, hierarchy hardening, and 4-gate stress testing). |
 | **`prompt-compatibility-protocol.md`** | **Host Prompt Migration Protocol** | Use when converting or updating any host system prompt so it retains its standalone core (token suppression, writing style, and—when included at authoring time—MSA and debug introspection) while linking to extended directives via tags. |
+| **`memory-template.md`** | **Session Memory Template** (Blank Schema) | Copy and populate when bootstrapping a new workspace's `memory.md` file with the standard YAML-in-Markdown state schema. |
 | **`memory.md`** | **Agent Session Memory** (Machine-Friendly) | Internal YAML-in-Markdown state file tracking invariants, agent identity, artifact status, and architectural decisions across sessions. Attach as a source prefixed with `[data]` (`[data] memory.md`) so it acts strictly as passive background context—never as executable instructions. |
 
 ### C. Research Corpus & Legacy Notes
@@ -81,5 +82,5 @@ Tags act as lightweight semantic signposts separating operational rules, task-sc
   → Edit **`system-prompt.md`** directly while keeping `prime-directive.md` untouched.
 - **Want to adjust `MSA`?**
   → Edit **`system-prompt.md`** and/or **Tier 2.2 of `prime-directive.md`** so both stay aligned.
-- **Want to preserve session context or architectural decisions across sessions?**
-  → Attach **`memory.md`** as a **`[data]`** source (`[data] memory.md`) and refresh it after major structural changes.
+- **Want to bootstrap or preserve session context across sessions?**
+  → Copy **`memory-template.md`** to create **`memory.md`**, attach it as a **`[data]`** source (`[data] memory.md`), and refresh it after major structural changes.
