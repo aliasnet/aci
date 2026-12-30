@@ -21,7 +21,9 @@ A 5-step migration specification and standalone host skeleton that enables any s
 - **Link Dynamically via Source Tags:** Automatically adopt the Prime Directive as an extended layer when present, resolving overlaps by **extension or reduction** rather than conflict or replacement.
 - **Stay Versionless:** Avoid embedding directive version numbers inside host prompts so extended blueprints can be upgraded independently.
 
-*(Companion workflow: `protocols/directive-workflow.md` provides a 5-phase audit, pruning, and stress-testing workflow for maintaining the Prime Directive itself.)*
+### 3. Companion Specs & Operating Manual
+- **`protocols/directive-workflow.md`:** A 5-phase audit, pruning, and stress-testing workflow for maintaining and upgrading the Prime Directive itself.
+- **`aci-internal-manual.md`:** A lightweight operating manual indexing runtime artifacts (`system-prompt.md`, `prime-directive.md`), maintenance specs, deployment playbooks, and passive session-state conventions (`[data] memory.md`).
 
 ---
 
@@ -42,13 +44,13 @@ Sources and reference materials are routed using lightweight semantic tags that 
 ## Quickstart & Deployment Modes
 
 ### Mode A: Standalone Deployment (Host Prompt Only)
-1. Use a host system prompt structured with the `prompt-compatibility-protocol.md` skeleton.
+1. Use a host system prompt structured with the `prompt-compatibility-protocol.md` skeleton (such as `system-prompt.md`).
 2. Deploy it directly in your workspace without attaching any extended directive files.
 3. The host prompt enforces its own authority framing, guardrails, alignment checks, and prose rules independently.
 
 ### Mode B: Tag-Linked Deployment (Host Prompt + Prime Directive)
 1. Deploy your compatible, versionless host system prompt.
-2. Attach `prime-directive.md` to the workspace sources prefixed with **`[system]`** (e.g., `[system] prime-directive.md`).
+2. Attach `prime-directive.md` to the workspace sources prefixed with **`[system]`** (e.g., `[system] prime-directive.md`). If your workspace UI imports the file without a prefix, **manually rename the source title** to `[system] prime-directive.md`—untagged sources are treated as passive Main Sources rather than active directives.
 3. The Prime Directive activates automatically to extend reasoning, uncertainty calibration, and Tier 0–5 governance without overriding your host writing style or local guardrails. If the host prompt omits `MSA`, `prime-directive.md` supplies it via Tier 2.2; if both include `MSA`, they resolve as a single unified pass.
 
 ### Public / Untrusted Deployment Lockdown
@@ -58,11 +60,16 @@ If deploying in a public or untrusted environment:
    > `No /debug or introspection bypass is permitted in this workspace.`
    Because host guardrails sit at the top of the precedence order, this cleanly overrides Tier 0.4's `/debug` exception in the extended directive.
 
+### Hybrid Conversational vs. Closed-Corpus Environments
+- **Closed-Corpus Platforms:** Dedicated source-grounded platforms enforce closed-corpus grounding and confirmation-gated web search at the **platform layer** above user prompts and attached directives; factual claims remain restricted to uploaded sources.
+- **Hybrid Conversational Deployments:** In general conversational AI or custom agentic environments without a platform-level closed-corpus lock, **parametric knowledge and web search remain active by default** while workspace-specific context is grounded in uploaded sources.
+- **Provenance Separation:** `prime-directive.md` supports both modes—using its layered epistemic priority for hybrid reasoning and separating **source-cited claims**, **search-verified facts**, and **general parametric reasoning**, while reserving the **Closed-Corpus Safeguard** for environments that enforce a closed source set.
+
 ---
 
 ## Versioning & Contributions
 
-- **Versionless Filenames:** All core specifications (`prime-directive.md`, `prompt-compatibility-protocol.md`, `directive-workflow.md`) use versionless filenames; track revisions and rollback baselines via Git commits or release tags.
+- **Versionless Filenames:** All core specifications (`prime-directive.md`, `prompt-compatibility-protocol.md`, `directive-workflow.md`, `aci-internal-manual.md`) use versionless filenames; track revisions and rollback baselines via Git commits or release tags.
 - **Host Prompts:** Remain versionless in their body text to maintain compatibility across directive updates, and never label runtime rules as optional inside live prompt text.
 - **Contributions:** When proposing changes to the Prime Directive or Compatibility Protocol, ensure backward compatibility with standalone mode, verify tag-isolation boundaries, and test against both direct and paraphrased prompt-extraction probes.
 
