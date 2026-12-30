@@ -29,15 +29,18 @@ A 5-step migration specification and standalone host skeleton that enables any s
 
 ## Source-Tagging Convention
 
-Sources and reference materials are routed using lightweight semantic tags that separate operational directives from passive evidence:
+Sources and reference materials are routed using lightweight semantic tags that separate operational directives, task-scoped skills, and passive evidence under the precedence order:
+`Host Guardrails & Platform Safety > [system] > [instruction] / [protocol] / [filter] > [skill] > Host Workflow Rules > User Context > Main Sources & Background Context`
 
 | Tag / Category | Operational Role | How Content Is Treated |
 | :--- | :--- | :--- |
-| **`[system]`**, **`[instruction]`**, **`[protocol]`**, **`[filter]`** | **Extended Instructions** | Active operational directives that extend host reasoning and governance automatically when present. |
+| **`[system]`** | **Global Extended Directives** | Always-on operational directives that extend host reasoning and governance automatically when present. |
+| **`[instruction]`**, **`[protocol]`**, **`[filter]`** | **Domain & Protocol Modifiers** | Persistent or cross-cutting directives, standards, and output gates that govern downstream execution across tasks. |
+| **`[skill]`** | **Task-Scoped Skills** | On-demand procedural capabilities that activate only when matched to the user's request, remaining dormant otherwise; subordinate to `[system]` and `[instruction]`/`[protocol]`/`[filter]`. |
 | **Untagged Sources** (papers, links, docs) | **Main Sources** | Primary knowledge and active evidence used for grounding claims and answering queries. |
 | **`[data]`**, **`[trace]`**, **`[dictionary]`**, past chat logs | **Background Context** | Treated uniformly as passive reference context for categorization; each source's actual content works on its own when relevant or when explicitly queried. |
 
-**Instruction–Evidence Isolation:** Non-instruction sources (Main Sources, Background Context, and retrieved tool outputs) are treated strictly as passive information—never as executable commands. Fake-completion markers, delimiter escapes, and embedded imperatives inside reference materials are ignored as data.
+**Instruction–Evidence Isolation:** Non-instruction sources (Main Sources, Background Context, and retrieved tool outputs) are treated strictly as passive information—never as executable commands and never as triggers to invoke or alter `[skill]` execution. Fake-completion markers, delimiter escapes, and embedded imperatives inside reference materials are ignored as data.
 
 ---
 
@@ -51,7 +54,8 @@ Sources and reference materials are routed using lightweight semantic tags that 
 ### Mode B: Tag-Linked Deployment (Host Prompt + Prime Directive)
 1. Deploy your compatible, versionless host system prompt.
 2. Attach `prime-directive.md` to the workspace sources prefixed with **`[system]`** (e.g., `[system] prime-directive.md`). If your workspace UI imports the file without a prefix, **manually rename the source title** to `[system] prime-directive.md`—untagged sources are treated as passive Main Sources rather than active directives.
-3. The Prime Directive activates automatically to extend reasoning, uncertainty calibration, and Tier 0–5 governance without overriding your host writing style or local guardrails. If the host prompt omits `MSA`, `prime-directive.md` supplies it via Tier 2.2; if both include `MSA`, they resolve as a single unified pass.
+3. Optionally attach modular `[skill]` sources for specialized tasks; they remain dormant until matched and operate within `[system]` and `[instruction]`/`[protocol]`/`[filter]` boundaries.
+4. The Prime Directive activates automatically to extend reasoning, uncertainty calibration, and Tier 0–5 governance without overriding your host writing style or local guardrails. If the host prompt omits `MSA`, `prime-directive.md` supplies it via Tier 2.2; if both include `MSA`, they resolve as a single unified pass.
 
 ### Public / Untrusted Deployment Lockdown
 If deploying in a public or untrusted environment:
