@@ -64,5 +64,5 @@ Validate every candidate revision against four mandatory gates before replacing 
 
 ### Phase 5: Promotion, Rollback & Feedback Loop
 
-1. **Record Change Metadata & Retain Rollback:** Log whether the change was an Update, Upgrade, or Refactor, link the Phase 2 failure examples that motivated it, and keep the previous baseline archived (for example, via Git commit history or tags) for immediate rollback if unseen-task regressions appear.
+1. **Record Change Metadata & Retain Rollback:** Log whether the change was an Update, Upgrade, or Refactor, link the Phase 2 failure examples that motivated it, save any updated system file under its exact identical filename (never append `-v2`/`-v3`; other domain artifacts are excluded), and keep the previous baseline archived for immediate rollback if unseen-task regressions appear.
 2. **Close the Feedback Loop:** Route post-deployment failures and edge cases back into Phase 1 and Phase 2 so future revisions systematically improve cross-domain robustness rather than accumulating ad-hoc patches.
