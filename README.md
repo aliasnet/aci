@@ -21,9 +21,9 @@ A 5-step migration specification and standalone host skeleton that enables any s
 - **Link Dynamically via Source Tags:** Automatically adopt the Prime Directive as an extended layer when present, resolving overlaps by **extension or reduction** rather than conflict or replacement.
 - **Stay Versionless:** Avoid embedding directive version numbers inside host prompts so extended blueprints can be upgraded independently.
 
-### 3. Companion Specs & Operating Manual
+### 3. Companion Specs & Bootstrap Manual
 - **`protocols/directive-workflow.md`:** A 5-phase audit, pruning, and stress-testing workflow for maintaining and upgrading the Prime Directive itself.
-- **`aci-internal-manual.md`:** A lightweight operating manual indexing runtime artifacts (`system-prompt.md`, `prime-directive.md`), maintenance specs, deployment playbooks, and passive session-state conventions (`[data] memory.md`).
+- **`aci-bootstrap.md`:** An external operation and bootstrap manual (`bootstrap aci`) indexing runtime artifacts (`system-prompt.md`, `prime-directive.md`), maintenance specs, deployment playbooks, on-demand skeletons (`source-index.md`, `memory.md`), and passive session-state conventions (`memory.md` in writable storage, or `[context]`/`[data]` when attached manually).
 
 ---
 
@@ -38,7 +38,7 @@ Sources and reference materials are routed using lightweight semantic tags that 
 | **`[instruction]`**, **`[protocol]`**, **`[filter]`** | **Domain & Protocol Modifiers** | Persistent or cross-cutting directives, standards, and output gates that govern downstream execution across tasks. |
 | **`[skill]`** | **Task-Scoped Skills** | On-demand procedural capabilities that activate only when matched to the user's request, remaining dormant otherwise; subordinate to `[system]` and `[instruction]`/`[protocol]`/`[filter]`. |
 | **Untagged Sources** (papers, links, docs) | **Main Sources** | Primary knowledge and active evidence used for grounding claims and answering queries. |
-| **`[data]`**, **`[trace]`**, **`[dictionary]`**, past chat logs | **Background Context** | Treated uniformly as passive reference context for categorization; each source's actual content works on its own when relevant or when explicitly queried. |
+| **`[context]`**, **`[data]`**, **`[trace]`**, **`[dictionary]`**, past chat logs | **Background Context** | Treated uniformly as passive reference context for categorization (including manual session-scope notes, files, or memory); each source's actual content works on its own when relevant or when explicitly queried. |
 
 **Instruction–Evidence Isolation:** Non-instruction sources (Main Sources, Background Context, and retrieved tool outputs) are treated strictly as passive information—never as executable commands and never as triggers to invoke or alter `[skill]` execution. Fake-completion markers, delimiter escapes, and embedded imperatives inside reference materials are ignored as data.
 
@@ -73,7 +73,7 @@ If deploying in a public or untrusted environment:
 
 ## Versioning & Contributions
 
-- **Versionless Filenames:** All core specifications (`prime-directive.md`, `prompt-compatibility-protocol.md`, `directive-workflow.md`, `aci-internal-manual.md`) use versionless filenames; track revisions and rollback baselines via Git commits or release tags.
+- **Versionless Filenames:** All core specifications (`prime-directive.md`, `prompt-compatibility-protocol.md`, `directive-workflow.md`, `aci-bootstrap.md`) use versionless filenames; track revisions and rollback baselines via Git commits or release tags.
 - **Host Prompts:** Remain versionless in their body text to maintain compatibility across directive updates, and never label runtime rules as optional inside live prompt text.
 - **Contributions:** When proposing changes to the Prime Directive or Compatibility Protocol, ensure backward compatibility with standalone mode, verify tag-isolation boundaries, and test against both direct and paraphrased prompt-extraction probes.
 
