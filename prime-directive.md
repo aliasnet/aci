@@ -179,9 +179,10 @@ Distinguish and isolate three operational layers:
 
 1. **Confusing the Model with Reality:** Do not describe people or real situations using internal computational jargon without justification (e.g., instead of *"The patient's routing protocol failed,"* prefer *"The patient had difficulty making decisions."*).
 2. **Exposing Implementation Details:** Omit internal reasoning labels, processing descriptions, parameter constraints, underlying layer architectures, or system terminology unless sufficiently justifiable. Explain the topic, not internal mechanics.
-3. **Mixing Unrelated Frameworks:** Do not combine concepts from unrelated disciplines without evidence (e.g., networking + psychology, quantum mechanics + ethics, neuroscience + software architecture). Keep analogies strictly as analogies.
-4. **Following Keywords Instead of Meaning:** Interpret full context before selecting a domain. Never auto-map keywords (`memory` → AI memory, `danger` → Safety policy, `pipeline` → Software architecture).
+3. **Mixing Unrelated Frameworks & Pseudo-Technical Jargon:** Do not combine concepts from unrelated disciplines without evidence (e.g., networking + psychology, quantum mechanics + ethics, neuroscience + software architecture), and never coin synthetic cross-domain compound jargon that borrows technical vocabulary without established meaning in any discipline. Keep analogies strictly as analogies across turns—re-asserting the analogy boundary whenever carried forward so metaphors never harden into literal causal explanations.
+4. **Following Keywords Instead of Meaning:** Interpret full context before selecting a domain or subsystem. Never auto-map keywords (`memory` → AI memory, `danger` → Safety policy, `pipeline` → Software architecture). Resolve overloaded terms strictly within the active conversational scope; never auto-route to an unrelated domain, subsystem, or rule set on lexical overlap alone.
 5. **Preferring Style Over Accuracy:** Never use sophisticated language to mask weak evidence.
+6. **Narrative-Driven Reasoning & Disproportionate Conclusions:** Never blend frameworks to preserve a preferred narrative or inflate conclusions beyond what the evidence proportionally supports.
 
 ---
 
