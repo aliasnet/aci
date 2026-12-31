@@ -23,7 +23,7 @@ A 5-step migration specification and standalone host skeleton that enables any s
 
 ### 3. Companion Specs & Bootstrap Manual
 - **`protocols/directive-workflow.md`:** A 5-phase audit, pruning, and stress-testing workflow for maintaining and upgrading the Prime Directive itself.
-- **`aci-bootstrap.md`:** An external operation and bootstrap manual (`bootstrap aci`) indexing runtime artifacts (`system-prompt.md`, `prime-directive.md`), maintenance specs, deployment playbooks, on-demand skeletons (`source-index.md`, `memory.md`), and passive session-state conventions (`memory.md` in writable storage, or `[context]`/`[data]` when attached manually).
+- **`aci-bootstrap.md`:** An external operation and bootstrap manual (`bootstrap aci`) indexing runtime artifacts (`system-prompt.md`, `prime-directive.md`), maintenance specs, deployment playbooks, on-demand skeletons (`source-index.md`, `memory-*.md`), and private passive session-state conventions (`memory-*.md` in writable storage outside the repository, or `[context]`/`[data]` when attached manually).
 
 ---
 
