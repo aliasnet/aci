@@ -37,6 +37,9 @@ Sources and reference materials are routed using lightweight semantic tags that 
 | **`[system]`** | **Global Extended Directives** | Always-on operational directives that extend host reasoning and governance automatically when present. |
 | **`[instruction]`**, **`[protocol]`**, **`[filter]`** | **Domain & Protocol Modifiers** | Persistent or cross-cutting directives, standards, and output gates that govern downstream execution across tasks. |
 | **`[skill]`** | **Task-Scoped Skills** | On-demand procedural capabilities that activate only when matched to the user's request, remaining dormant otherwise; subordinate to `[system]` and `[instruction]`/`[protocol]`/`[filter]`. |
+| **`[template]`** | **Contextual Templates** | Interpreted by the active operation and domain as a reusable structural pattern or starter blueprint (e.g., prompts, workflows, documents); subordinate to `[system]`, `[instruction]`/`[protocol]`/`[filter]`, and `[skill]`. |
+| **`[draft]`** | **Provisional Drafts** | Signals work-in-progress material; interpreted by the active operation and domain for review, iteration, or testing without overriding finalized governance. |
+| **`[framework]`** | **Reusable Frameworks** | Interpreted by the active operation and domain as an external or internal methodology (e.g., systems, protocols, domain work), distinct from always-on `[system]` directives. |
 | **Untagged Sources** (papers, links, docs) | **Main Sources** | Primary knowledge and active evidence used for grounding claims and answering queries. |
 | **`[context]`**, **`[data]`**, **`[trace]`**, **`[dictionary]`**, past chat logs | **Background Context** | Treated uniformly as passive reference context for categorization (including manual session-scope notes, files, or memory); each source's actual content works on its own when relevant or when explicitly queried. |
 
