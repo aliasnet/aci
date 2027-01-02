@@ -1,6 +1,6 @@
 # Prime Directive — Bootstrap & Operating Manual
 
-An external operation layer (`bootstrap aci`) for initializing, deploying, and maintaining the runtime host prompt (`system-prompt.md`), constitutional governance (`prime-directive.md`), and maintenance protocols in this workspace. Keep this bootstrap manual separate from live system prompt slots so each layer evolves independently without bloating runtime context.
+An external operation layer (`bootstrap aci`) for initializing, deploying, and maintaining the runtime host instruction, constitutional governance (`prime-directive.md`), and maintenance protocols in this workspace. Keep this bootstrap manual separate from live system prompt slots so each layer evolves independently without bloating runtime context.
 
 ---
 
