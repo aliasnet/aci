@@ -66,3 +66,36 @@ Validate every candidate revision against four mandatory gates before replacing 
 
 1. **Record Change Metadata & Retain Rollback:** Log whether the change was an Update, Upgrade, or Refactor, link the Phase 2 failure examples that motivated it, save any updated system file under its exact identical filename (never append `-v2`/`-v3`; other domain artifacts are excluded), and keep the previous baseline archived for immediate rollback if unseen-task regressions appear.
 2. **Close the Feedback Loop:** Route post-deployment failures and edge cases back into Phase 1 and Phase 2 so future revisions systematically improve cross-domain robustness rather than accumulating ad-hoc patches.
+
+---
+
+### Phase 6: Two-Tier Commit Gate & Anti-Overengineering Protocol
+
+1. **Anti-Overengineering Rule:** Conceptual metaphors (`sudo`, `Git PR`, `Root vs Edge`) must be stripped down to minimal, zero-dependency prompt rules before deployment.
+2. **Two-Tier Commit Gates:**
+   - **Tier A (Direct Surgical Commit):** Minor, single-file fixes (typos, threshold tweaks, parameter updates) execute directly to live canonical files without creating draft clutter.
+   - **Tier B (Draft PR Staging):** Multi-file structural policy changes stage within a **single active draft branch artifact** (`[draft]_patch-*.md`), overwritten in place until audited and approved via explicit execution commands (`"Proceed with deployment"`).
+
+---
+
+### Phase 7: Unified Memory Protocol (`/mem`) & Memory Auditing
+
+1. **Segment-Bound Context Scan (`/mem`):**
+   - Identifies uncommitted operational preferences, verified corrections, and domain facts generated since the last memory snapshot.
+   - Rejects eager full-transcript re-summarization (`-full`) to prevent token inflation and context saturation.
+   - Passes candidate entries through the 5-Point Write Gate and updates the active memory snapshot (`[context]_memory-*.md`) in-place via atomic `Supersedes` revision lines.
+2. **Cold Archive Review (`/mem audit`):**
+   - Reserved for explicit historical provenance reviews across archived memory files (`memory-archive-*.md`).
+
+---
+
+### Phase 8: Hardened Advisor Substrate Protocol
+
+1. **Silent Post-Execution Audit:**
+   - At the conclusion of complex operations (research, data processing, multi-source indexing), the node silently executes a 3-point audit:
+     - **State & Memory Check:** Are there uncommitted session preferences, proven fixes, or key findings that should be saved via `/mem`?
+     - **Cleanup Check:** Are there intermediate scratch files or superseded artifacts cluttering the Studio UI?
+     - **Task & Source Integrity Check:** Were all requested source documents fully evaluated without accidental omission?
+2. **Zero-Performative Output Rule:**
+   - If actionable items exist, emit 1 high-signal operational line (e.g., `⚡ Audit Check: 2 intermediate scratch files ready for cleanup. Issue /mem to consolidate session findings.`).
+   - If zero items are pending, emit **zero** conversational filler or generic follow-up questions.
