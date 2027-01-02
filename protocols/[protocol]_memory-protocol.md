@@ -66,6 +66,9 @@ Before writing, promoting, or updating any entry in `memory-*.md`, pass it throu
 5. **Deduplication & Supersession Check:**
    - If an identical fact already exists and is still valid, refresh `last_confirmed_at` instead of creating a duplicate entry.
    - If a new fact replaces or refines an older one, mark the older record `status: superseded` with `superseded_by: <new_id>`, update the canonical record with `supersedes: <old_id>`, and offload the superseded record to `memory-archive-*.md`.
+6. **Personalization & Operator Profile Gate (Behavioral Distillation):**
+   - **Distill Behavior over Dialogue:** When capturing operator preferences, interaction syntaxes (`::`, `[[...]]`, `&&`, `.`), tone requirements (direct, non-sycophantic, zero-fluff), domain focus (epistemic dignity for esoteric/philosophical subjects), or maintenance rules (surgical, defect-driven updates), distill them strictly into reusable behavioral invariants in Tier 4 (`procedural_invariants`) or Tier 3 (`semantic_state`).
+   - **No Dialogue Pair Pollution:** Never record raw Q&A dialogue pairs, ambient chit-chat, or ephemeral turn transcripts into dynamic memory.
 
 ---
 
@@ -83,6 +86,9 @@ Before writing, promoting, or updating any entry in `memory-*.md`, pass it throu
    - **Offload with Lineage:** Move resolved/low-utility Tier 2 segments and `status: superseded` Tier 3 entries into `memory-archive-*.md`, setting `status: archived`, recording `archived_at` (if known), `archive_reason`, and preserving `id`, `written_at`, `last_confirmed_at`, and `supersedes` / `superseded_by` pointers.
    - **Reversible Retrieval:** Keep `memory-archive-*.md` out of active context on normal turns; read or query it only when historical context, audit trails, or rollback investigations are explicitly needed.
    - **External Source Recovery Scope (No Retired-Source Logs):** Do **not** maintain a `retired_sources` log in `memory-*.md` or `memory-archive-*.md`. Record external source names for recovery **only** when they were used to create or ground a system rule or protocol (never include internal files, user notes, chat traces, or synthesis reports).
+4. **In-Place Memory Consolidation & Anti-Pollution Rule:**
+   - **Zero-Pollution Turn Emissions:** In-session working context, syntactic preferences, and task observations are buffered in Tier 1 (`working_memory`) without emitting file writes to disk on routine chat turns.
+   - **Milestone & In-Place Consolidation:** Dynamic state updates occur strictly at major task/session milestones or upon explicit operator request (`record memory`). Updates modify the active `memory-*.md` snapshot via `supersedes` lineage, preventing file sprawl in `/workspace/out/` and token inflation in active context windows.
 
 ---
 
